@@ -547,6 +547,19 @@ def test_host_view(client):
     assert "/login?next=http://localhost/host/5" in data
 
 
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/host/abc",
+        "/host/2/category/abc/dirs",
+        "/host/2/category/abc/delete",
+    ],
+)
+def test_host_urls_reject_a_non_numeric_id(client, user, url):
+    output = client.get(url)
+    assert output.status_code == 404
+
+
 def test_host_view_auth(client, user):
     output = client.get("/host/50")
     assert output.status_code == 404
