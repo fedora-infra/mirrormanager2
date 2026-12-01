@@ -28,8 +28,7 @@ jobs:
           # - "centos/centos:stream8"
           # - "centos/centos:stream9"
           - "fedora/fedora:latest"
-          # psycopg2 not working on python 3.13 (in rawhide) yet
-          #- "fedora/fedora:rawhide"
+          - "fedora/fedora:rawhide"
         database:
           - "sqlite"
           - "postgresql"
@@ -68,7 +67,10 @@ jobs:
     # directory, and "coverage combine" only reads files named .coverage.*.
     - name: Rename the coverage data
       run: mv .coverage .coverage.${{ matrix.database }}
+    # Two jobs must not upload an artifact with the same name, so only the
+    # jobs of one container store their coverage data.
     - name: Store the coverage data
+      if: matrix.container == 'fedora/fedora:latest'
       uses: actions/upload-artifact@v7
       with:
         name: coverage-${{ matrix.database }}
