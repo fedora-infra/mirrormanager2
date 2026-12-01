@@ -57,11 +57,19 @@ flask-wtf = "^1.1.1"
 wtforms = {extras = ["email"], version = "^3.0.1"}
 backoff = "^2.2.1"
 fedora-messaging = "^3.3.0"
+# SQLAlchemy 2.0 uses psycopg2 for a postgresql:// database URL, and
+# SQLAlchemy 2.1 uses psycopg, which is the installed driver.
+sqlalchemy = "^2.1.0"
 sqlalchemy-helpers = ">=1.0.0,<3.0.0"
 click = "^8.1.7"
 geoip2 = ">=4.7.0,<6.0.0"
 gunicorn = {version = ">=21.2.0,<26.0.0", optional = true}
-psycopg2 = {version = "^2.9.9", optional = true}
+# The "c" extra makes poetry lock psycopg-c at the same version as psycopg.
+psycopg = {version = "^3.2.0", extras = ["c"], optional = true}
+# micropipenv installs the dependencies in the container image, and it does
+# not install the packages of the "c" extra of psycopg. psycopg-c is a direct
+# dependency so that micropipenv installs it.
+psycopg-c = {version = "^3.2.0", optional = true}
 rich = ">=13.7.0,<15.0.0"
 mrtparse = "^2.2.0"
 requests = "^2.31.0"
@@ -100,7 +108,7 @@ mm2_mirrorlist-statistics = "mirrormanager2.utility.mirrorlist_statistics:main"
 mm2_add-product = "mirrormanager2.utility.add_product:main"
 
 [tool.poetry.extras]
-deploy = ["gunicorn", "psycopg2"]
+deploy = ["gunicorn", "psycopg", "psycopg-c"]
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
