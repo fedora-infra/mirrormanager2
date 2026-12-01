@@ -492,7 +492,7 @@ def siteadmin_delete(site_id, admin_id):
     return flask.redirect(flask.url_for("base.site_view", site_id=site_id))
 
 
-@views.route("/host/<host_id>", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>", methods=["GET", "POST"])
 @login_required
 def host_view(host_id):
     """Create a new host."""
@@ -566,7 +566,7 @@ def host_view(host_id):
     )
 
 
-@views.route("/host/<host_id>/category/<hc_id>/dirs")
+@views.route("/host/<int:host_id>/category/<int:hc_id>/dirs")
 @login_required
 def host_category_dirs(host_id, hc_id):
     """Return the list of the up-to-date directories of a host_category."""
@@ -594,7 +594,7 @@ def host_category_dirs(host_id, hc_id):
     )
 
 
-@views.route("/host/<host_id>/host_acl_ip/new", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/host_acl_ip/new", methods=["GET", "POST"])
 @login_required
 def host_acl_ip_new(host_id):
     """Create a new host_acl_ip."""
@@ -634,7 +634,7 @@ def host_acl_ip_new(host_id):
     )
 
 
-@views.route("/host/<host_id>/host_acl_ip/<host_acl_ip_id>/delete", methods=["POST"])
+@views.route("/host/<int:host_id>/host_acl_ip/<int:host_acl_ip_id>/delete", methods=["POST"])
 @login_required
 def host_acl_ip_delete(host_id, host_acl_ip_id):
     """Delete a host_acl_ip."""
@@ -676,7 +676,7 @@ def host_acl_ip_delete(host_id, host_acl_ip_id):
     return flask.redirect(flask.url_for("base.host_view", host_id=host_id))
 
 
-@views.route("/host/<host_id>/netblock/new", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/netblock/new", methods=["GET", "POST"])
 @login_required
 def host_netblock_new(host_id):
     """Create a new host_netblock."""
@@ -720,7 +720,7 @@ def host_netblock_new(host_id):
     )
 
 
-@views.route("/host/<host_id>/host_netblock/<host_netblock_id>/delete", methods=["POST"])
+@views.route("/host/<int:host_id>/host_netblock/<int:host_netblock_id>/delete", methods=["POST"])
 @login_required
 def host_netblock_delete(host_id, host_netblock_id):
     """Delete a host_netblock."""
@@ -761,7 +761,7 @@ def host_netblock_delete(host_id, host_netblock_id):
     return flask.redirect(flask.url_for("base.host_view", host_id=host_id))
 
 
-@views.route("/host/<host_id>/asn/new", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/asn/new", methods=["GET", "POST"])
 @admin_required
 def host_asn_new(host_id):
     """Create a new host_peer_asn."""
@@ -805,7 +805,7 @@ def host_asn_new(host_id):
     )
 
 
-@views.route("/host/<host_id>/host_asn/<host_asn_id>/delete", methods=["POST"])
+@views.route("/host/<int:host_id>/host_asn/<int:host_asn_id>/delete", methods=["POST"])
 @admin_required
 def host_asn_delete(host_id, host_asn_id):
     """Delete a host_peer_asn."""
@@ -847,7 +847,7 @@ def host_asn_delete(host_id, host_asn_id):
     return flask.redirect(flask.url_for("base.host_view", host_id=host_id))
 
 
-@views.route("/host/<host_id>/country/new", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/country/new", methods=["GET", "POST"])
 @login_required
 def host_country_new(host_id):
     """Create a new host_country."""
@@ -901,7 +901,7 @@ def host_country_new(host_id):
 
 
 @views.route(
-    "/host/<host_id>/host_country/<host_country_id>/delete",
+    "/host/<int:host_id>/host_country/<int:host_country_id>/delete",
     methods=["POST"],
 )
 @login_required
@@ -945,7 +945,7 @@ def host_country_delete(host_id, host_country_id):
     return flask.redirect(flask.url_for("base.host_view", host_id=host_id))
 
 
-@views.route("/host/<host_id>/category/new", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/category/new", methods=["GET", "POST"])
 @login_required
 def host_category_new(host_id):
     """Create a new host_category."""
@@ -1003,7 +1003,7 @@ def host_category_new(host_id):
     )
 
 
-@views.route("/host/<host_id>/category/<hc_id>/delete", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/category/<int:hc_id>/delete", methods=["GET", "POST"])
 @login_required
 def host_category_delete(host_id, hc_id):
     """Delete a host_category."""
@@ -1050,7 +1050,7 @@ def host_category_delete(host_id, hc_id):
     return flask.redirect(flask.url_for("base.host_view", host_id=host_id))
 
 
-@views.route("/host/<host_id>/category/<hc_id>/url/new", methods=["GET", "POST"])
+@views.route("/host/<int:host_id>/category/<int:hc_id>/url/new", methods=["GET", "POST"])
 @login_required
 def host_category_url_new(host_id, hc_id):
     """Create a new host_category_url."""
@@ -1134,7 +1134,7 @@ def host_category_url_new(host_id, hc_id):
 
 
 @views.route(
-    "/host/<host_id>/category/<hc_id>/url/<host_category_url_id>/delete",
+    "/host/<int:host_id>/category/<int:hc_id>/url/<int:host_category_url_id>/delete",
     methods=["POST"],
 )
 @login_required
