@@ -15,6 +15,7 @@ import os
 import click
 
 import mirrormanager2.lib
+import mirrormanager2.lib.umdl
 from mirrormanager2.lib.database import get_db_manager
 
 from .common import config_option, filter_master_directories, setup_logging
