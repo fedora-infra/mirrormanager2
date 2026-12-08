@@ -326,6 +326,11 @@ class Directory(BASE):
         back_populates="directory",
         cascade="delete, delete-orphan",
     )
+    aliases = relationship(
+        "DirectoryAlias",
+        back_populates="directory",
+        cascade="delete, delete-orphan",
+    )
 
     def __repr__(self):
         """Return a string representation of the object."""
@@ -838,6 +843,28 @@ class EmbargoedCountry(BASE):
 
     id = sa.Column(sa.Integer, primary_key=True)
     country_code = sa.Column(sa.Text(), nullable=False, unique=True)
+
+
+class DirectoryAlias(BASE):
+    __tablename__ = "directory_alias"
+
+    id = sa.Column(sa.Integer, primary_key=True)
+    # Full path of a symbolic link on the primary mirror
+    # e.g. pub/epel/10z
+    name = sa.Column(sa.Text(), nullable=False, unique=True)
+    # The directory the symbolic link points to
+    # scan-primary-mirror deletes directories with SQL, which does not run
+    # the delete cascade of Directory.aliases.
+    directory_id = sa.Column(
+        sa.Integer, sa.ForeignKey("directory.id", ondelete="CASCADE"), nullable=False
+    )
+
+    # Relations
+    directory = relationship("Directory", back_populates="aliases")
+
+    def __repr__(self):
+        """Return a string representation of the object."""
+        return f"<DirectoryAlias({self.id} - {self.name})>"
 
 
 class DirectoryExclusiveHost(BASE):

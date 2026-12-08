@@ -58,6 +58,12 @@ erDiagram
     BOOLEAN readable "indexed"
   }
 
+  directory_alias {
+    INTEGER id PK
+    INTEGER directory_id FK
+    TEXT name UK
+  }
+
   directory_exclusive_host {
     INTEGER id PK
     INTEGER directory_id FK
@@ -303,6 +309,7 @@ erDiagram
   directory ||--o{ category : topdir_id
   category ||--o| category_directory : category_id
   directory ||--o| category_directory : directory_id
+  directory ||--o{ directory_alias : directory_id
   directory ||--o{ directory_exclusive_host : directory_id
   host ||--o{ directory_exclusive_host : host_id
   directory ||--o{ file_detail : directory_id

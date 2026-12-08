@@ -58,6 +58,7 @@ def get_views(config, db_session):
         MMModelView(model.CountryContinentRedirect, db_session, category="Country"),
         MMModelView(model.EmbargoedCountry, db_session, category="Country"),
         DirectoryView(model.Directory, db_session, category="Directory"),
+        MMModelView(model.DirectoryAlias, db_session, category="Directory"),
         DirectoryView(model.DirectoryExclusiveHost, db_session, category="Directory"),
         MMModelView(model.FileDetail, db_session, category="File"),
         MMModelView(model.FileDetailFileGroup, db_session, category="File"),

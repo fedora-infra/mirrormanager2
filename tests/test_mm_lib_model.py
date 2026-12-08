@@ -116,6 +116,23 @@ def test_directory_repr(db, base_items, directory):
     assert str(item) == "<Directory(3 - pub/epel)>"
 
 
+def test_directory_alias(db, base_items, directory):
+    """Test the DirectoryAlias object of mirrormanager2.lib.model."""
+    epel = model.Directory.get_by_pk(3)
+    db.add(model.DirectoryAlias(name="pub/epel/10z", directory=epel))
+    db.commit()
+
+    item = model.DirectoryAlias.get_by_pk(1)
+    assert str(item) == "<DirectoryAlias(1 - pub/epel/10z)>"
+    assert item.directory_id == 3
+    assert epel.aliases == [item]
+
+    # Deleting the directory deletes the alias.
+    db.delete(epel)
+    db.commit()
+    assert db.query(model.DirectoryAlias).count() == 0
+
+
 def test_product_repr(db, base_items):
     """Test the Product.__repr__ object of mirrormanager2.lib.model."""
     item = model.Product.get_by_pk(1)
