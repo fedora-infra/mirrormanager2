@@ -166,6 +166,24 @@ def test_admin_directoryview(client, admin_user):
 
 
 @patch("mirrormanager2.app.is_mirrormanager_admin", Mock(return_value=None))
+def test_admin_directoryaliasview(client, admin_user):
+    """Test the admin DirectoryAlias view."""
+    output = handle_flask_admin_urls(client, "/admin/directoryalias/")
+    assert output.status_code == 200
+    data = output.get_data(as_text=True)
+    assert "<title>Directory - Directory Alias - Admin</title>" in data
+    assert re.search(r'"/admin/arch/">\s*Arch</a>', data) is not None
+    assert re.search(r'"/admin/category/">\s*Category</a>', data) is not None
+    assert (
+        re.search(
+            r'"/admin/directoryalias/\?sort=[^\"]*" title="Sort by Name">Name</a>',
+            data,
+        )
+        is not None
+    )
+
+
+@patch("mirrormanager2.app.is_mirrormanager_admin", Mock(return_value=None))
 def test_admin_directoryexclusivehostview(client, admin_user):
     """Test the admin DirectoryExclusiveHost view."""
     output = handle_flask_admin_urls(client, "/admin/directoryexclusivehost/")
