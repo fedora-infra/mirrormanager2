@@ -86,7 +86,7 @@ SMTP_SERVER = "localhost"
 ACCESS_STATS_KEEP_DAYS = 30
 
 # Countries which have to be excluded.
-EMBARGOED_COUNTRIES = ["CU", "IR", "KP", "SD", "SY"]
+EMBARGOED_COUNTRIES = ["CU", "IR", "KP", "SD"]
 
 # When this is set to True, an additional menu item is shown which
 # displays the maps generated with mm2_generate-worldmap.
