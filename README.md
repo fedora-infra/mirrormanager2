@@ -5,7 +5,7 @@
 | Name                                                                                          |    Stmts |     Miss |   Branch |   BrPart |   Cover |   Missing |
 |---------------------------------------------------------------------------------------------- | -------: | -------: | -------: | -------: | ------: | --------: |
 | mirrormanager2/\_\_init\_\_.py                                                                |        2 |        0 |        0 |        0 |    100% |           |
-| mirrormanager2/admin.py                                                                       |       22 |        3 |        6 |        2 |     82% |39-\>41, 87-89 |
+| mirrormanager2/admin.py                                                                       |       22 |        3 |        6 |        2 |     82% |39-\>41, 88-90 |
 | mirrormanager2/api.py                                                                         |       40 |       30 |       12 |        0 |     19% |66-93, 134-153 |
 | mirrormanager2/app.py                                                                         |       63 |        2 |       12 |        2 |     92% |95-\>99, 109-110 |
 | mirrormanager2/auth.py                                                                        |       35 |        5 |       16 |        4 |     75% |37-\>46, 50-51, 57, 93-94 |
@@ -37,7 +37,8 @@
 | mirrormanager2/lib/geo.py                                                                     |       56 |       43 |       20 |        0 |     17% |16, 21-34, 39-67, 72-102 |
 | mirrormanager2/lib/hostconfig.py                                                              |       68 |       17 |       46 |        1 |     72% |    96-123 |
 | mirrormanager2/lib/migrations/env.py                                                          |       37 |       13 |        6 |        1 |     58% |22-26, 45-48, 63-67, 87 |
-| mirrormanager2/lib/migrations/versions/1c33a28970a2\_site\_all\_sites\_can\_pull\_nullable.py |       18 |        2 |        4 |        2 |     82% |23-24, 33-\>35, 35-\>37 |
+| mirrormanager2/lib/migrations/versions/1c33a28970a2\_site\_all\_sites\_can\_pull\_nullable.py |       18 |       10 |        4 |        0 |     36% |23-24, 32-42 |
+| mirrormanager2/lib/migrations/versions/5c1d7a94e2b6\_directory\_alias.py                      |       10 |        1 |        0 |        0 |     90% |        20 |
 | mirrormanager2/lib/migrations/versions/8d2832628792\_access\_statistics.py                    |       16 |        8 |        0 |        0 |     50% |20-44, 48-51 |
 | mirrormanager2/lib/migrations/versions/920e847c8c36\_add\_admin\_only\_category.py            |        8 |        2 |        0 |        0 |     75% |    18, 22 |
 | mirrormanager2/lib/migrations/versions/3264c6353b51\_indexes.py                               |       41 |       34 |        0 |        0 |     17% |19-41, 45-61 |
@@ -45,7 +46,7 @@
 | mirrormanager2/lib/migrations/versions/b1f02d039900\_propagation\_statistics.py               |       14 |        6 |        0 |        0 |     57% |20-39, 48-50 |
 | mirrormanager2/lib/migrations/versions/b4ec15824475\_drop\_site\_to\_site.py                  |       10 |        2 |        0 |        0 |     80% |    20, 24 |
 | mirrormanager2/lib/migrations/versions/e67aacbf9f4f\_host\_geo\_coordinates.py                |       12 |        4 |        0 |        0 |     67% |20-21, 25-26 |
-| mirrormanager2/lib/model.py                                                                   |      512 |       25 |       40 |        1 |     93% |284-285, 376-385, 576, 760-786, 812 |
+| mirrormanager2/lib/model.py                                                                   |      521 |       25 |       40 |        1 |     93% |284-285, 381-390, 581, 765-791, 817 |
 | mirrormanager2/lib/notifications.py                                                           |       11 |        0 |        0 |        0 |    100% |           |
 | mirrormanager2/lib/repomap.py                                                                 |      273 |      220 |      234 |        8 |     14% |13-28, 37, 48-\>50, 70-\>72, 77-103, 108-122, 125-130, 139-377 |
 | mirrormanager2/lib/sync.py                                                                    |       39 |        4 |       14 |        1 |     87% |     51-55 |
@@ -72,7 +73,7 @@
 | mirrormanager2/utility/upgrade\_install\_repo.py                                              |       62 |       62 |       20 |        0 |      0% |    14-131 |
 | mirrormanager2/views.py                                                                       |      705 |      188 |      248 |       24 |     73% |76-\>82, 84-\>88, 163, 219-\>223, 253-289, 302, 325-346, 361-406, 419, 464, 516-\>520, 536-557, 601-630, 652, 692, 738, 776, 823, 862, 921, 960, 973-\>977, 978, 1021, 1065, 1111-\>1114, 1119-1123, 1154, 1198-1251, 1260-1285, 1305, 1311, 1316-1317, 1328-1355, 1362-1384, 1391-1392 |
 | mirrormanager2/xml\_rpc.py                                                                    |       36 |        2 |        2 |        1 |     92% |     79-80 |
-| **TOTAL**                                                                                     | **5932** | **2533** | **1790** |  **180** | **54%** |           |
+| **TOTAL**                                                                                     | **5951** | **2542** | **1790** |  **178** | **54%** |           |
 
 
 ## Setup coverage badge
