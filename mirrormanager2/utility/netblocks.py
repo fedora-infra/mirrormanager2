@@ -1,7 +1,7 @@
 """
 The purpose of this script is to download a BGP table of netblocks
 and then write out a file matching those netblocks to ASNs (autonomous system
-numbers).  ASNs are administrative numbers designated by IAANA which define a
+numbers).  ASNs are administrative numbers designated by IANA which define a
 kind of boundary for a set of routers.  For instance, MIT's ASN is 3; every
 router within MIT's sphere of influence bears that ASN.  Every ISP has their
 own, etc.
