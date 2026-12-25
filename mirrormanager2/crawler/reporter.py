@@ -43,7 +43,7 @@ class Reporter:
             msg.append(str(exc[2]))
         msg.set_content("\n".join(content))
 
-        logger.debug("Sending a email report about %s", self.host.name)
+        logger.debug("Sending an email report about %s", self.host.name)
         try:
             smtp = smtplib.SMTP(self.config.get("SMTP_SERVER"))
 
