@@ -22,10 +22,12 @@ from unittest.mock import Mock
 import pytest
 import requests
 import sqlalchemy as sa
+from click.testing import CliRunner
 from fedora_messaging.testing import mock_sends
 from mirrormanager_messages.host import HostCrawlerDisabledV1
 
 from mirrormanager2 import default_config
+from mirrormanager2.crawler import cli as cli_module
 from mirrormanager2.crawler import crawler as crawler_module
 from mirrormanager2.crawler.connection_pool import ConnectionPool
 from mirrormanager2.crawler.connector import FetchingFailed
@@ -847,3 +849,125 @@ def test_worker_skips_private_hosts(
 
     assert crawler_class.called is crawled
     assert result == ("crawled" if crawled else None)
+
+
+AUTO_DISABLE_REASON = "Host has been disabled (user_active) after 4 consecutive crawl failures"
+AUTO_DISABLED_AT = datetime(2026, 10, 22, 16, 40)
+
+
+@pytest.fixture()
+def auto_disabled_host(db, site, hosts):
+    host = db.scalar(sa.select(model.Host).where(model.Host.name == "mirror2.localhost"))
+    host.user_active = False
+    host.crawl_failures = 4
+    host.disable_reason = AUTO_DISABLE_REASON
+    host.auto_disabled_at = AUTO_DISABLED_AT
+    db.commit()
+    return host
+
+
+def _store_result(config, db, host, status):
+    store_crawl_result(
+        config,
+        options={"repodata": False, "canary": False},
+        session=db,
+        crawl_result=CrawlResult(
+            host_id=host.id,
+            host_name=host.name,
+            status=status.value,
+            details=None,
+            finished_at=datetime.now(),
+            duration=42,
+        ),
+    )
+    db.refresh(host)
+
+
+def test_reporter_disabled_host_fails_again(config, db, auto_disabled_host):
+    """A host which is already disabled must not be announced as disabled again."""
+    with mock_sends():
+        _store_result(config, db, auto_disabled_host, CrawlStatus.FAILURE)
+    assert auto_disabled_host.user_active is False
+    assert auto_disabled_host.disable_reason == AUTO_DISABLE_REASON
+    assert auto_disabled_host.auto_disabled_at == AUTO_DISABLED_AT
+
+
+def test_reporter_records_when_the_host_was_auto_disabled(config, db, site, hosts):
+    host = db.scalar(sa.select(model.Host).where(model.Host.name == "mirror2.localhost"))
+    host.crawl_failures = 3
+    db.commit()
+    with mock_sends(HostCrawlerDisabledV1):
+        _store_result(config, db, host, CrawlStatus.FAILURE)
+    assert host.user_active is False
+    assert host.disable_reason == AUTO_DISABLE_REASON
+    assert host.auto_disabled_at is not None
+    assert host.auto_disabled_at == host.last_crawled
+
+
+def test_reporter_disabled_host_is_enabled_by_a_successful_crawl(config, db, auto_disabled_host):
+    _store_result(config, db, auto_disabled_host, CrawlStatus.OK)
+    assert auto_disabled_host.user_active is True
+    assert auto_disabled_host.disable_reason is None
+    assert auto_disabled_host.auto_disabled_at is None
+    assert auto_disabled_host.crawl_failures == 0
+
+
+@pytest.fixture()
+def crawled_host_names(tmp_path, db_url, monkeypatch):
+    """Run mm2_crawler with the given options and return the names of the selected hosts."""
+    configfile = tmp_path.joinpath("mirrormanager2_tests.cfg")
+    configfile.write_text(f"SQLALCHEMY_DATABASE_URI = {db_url!r}\n")
+    # main() changes the working directory and configures the root logger.
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cli_module, "setup_logging", Mock())
+    selected = []
+    monkeypatch.setattr(
+        cli_module,
+        "run_on_all_hosts",
+        lambda ctx_obj, options, report: selected.extend(h.name for h in ctx_obj["hosts"]),
+    )
+
+    def run(*options):
+        del selected[:]
+        result = CliRunner().invoke(
+            cli_module.main, ["-c", configfile.as_posix(), *options, "crawl"]
+        )
+        return result, sorted(selected)
+
+    return run
+
+
+@pytest.fixture()
+def disabled_hosts(db, auto_disabled_host):
+    """Disable two hosts by hand, next to the auto disabled one."""
+    for name, reason in (("Extra Mirror 1", None), ("Extra Mirror 2", AUTO_DISABLE_REASON)):
+        host = db.scalar(sa.select(model.Host).where(model.Host.name == name))
+        host.user_active = False
+        host.disable_reason = reason
+    db.commit()
+
+
+def test_retry_auto_disabled_selects_only_auto_disabled_hosts(crawled_host_names, disabled_hosts):
+    result, names = crawled_host_names("--retry-auto-disabled")
+    assert result.exit_code == 0, result.output
+    assert names == ["mirror2.localhost"]
+
+
+def test_default_crawl_skips_disabled_hosts(crawled_host_names, disabled_hosts):
+    result, names = crawled_host_names()
+    assert result.exit_code == 0, result.output
+    assert "mirror.localhost" in names
+    assert not {"mirror2.localhost", "Extra Mirror 1", "Extra Mirror 2"} & set(names)
+
+
+def test_include_disabled_selects_all_disabled_hosts(crawled_host_names, disabled_hosts):
+    result, names = crawled_host_names("--include-disabled")
+    assert result.exit_code == 0, result.output
+    assert {"mirror2.localhost", "Extra Mirror 1", "Extra Mirror 2"} <= set(names)
+
+
+def test_retry_auto_disabled_conflicts_with_include_disabled(crawled_host_names, disabled_hosts):
+    result, names = crawled_host_names("--retry-auto-disabled", "--include-disabled")
+    assert result.exit_code == 2
+    assert "Cannot use --retry-auto-disabled with --include-disabled" in result.output
+    assert names == []

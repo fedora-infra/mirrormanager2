@@ -36,6 +36,9 @@
       {% if host.crawl_failures > 0 %}
         <div><strong>Number of consecutive crawl failures:</strong> {{ host.crawl_failures }} </div>
       {% endif %}
+      {% if host.auto_disabled_at and not host.user_active %}
+        <div><strong>Disabled by the crawler:</strong> {{ host.auto_disabled_at | datetime }} </div>
+      {% endif %}
     {% endif %}
   </div>
   <div class="col-lg-9">

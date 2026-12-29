@@ -616,6 +616,40 @@ def test_host_view_auth(client, user):
     assert '<h2 class="mb-0"><span class="fa fa-server"></span> private.localhost.1' in data
 
 
+def test_host_view_auto_disabled(client, user, db):
+    """The host page shows when the crawler disabled the host, enabling the host forgets it."""
+    host = db.get(model.Host, 2)
+    host.user_active = False
+    host.auto_disabled_at = datetime(2026, 10, 22, 16, 40)
+    db.commit()
+
+    output = client.get("/host/2")
+    assert output.status_code == 200
+    data = output.get_data(as_text=True)
+    assert "<strong>Disabled by the crawler:</strong> 2026-10-22 16:40" in data
+
+    post_data = {
+        "name": "mirror2.localhost",
+        "country": "FR",
+        "bandwidth_int": 100,
+        "max_connections": 10,
+        "csrf_token": data.split('name="csrf_token" type="hidden" value="')[1].split('">')[0],
+    }
+    output = client.post("/host/2", data=post_data, follow_redirects=True)
+    assert output.status_code == 200
+    db.refresh(host)
+    assert host.user_active is False
+    assert host.auto_disabled_at == datetime(2026, 10, 22, 16, 40)
+
+    post_data["user_active"] = True
+    output = client.post("/host/2", data=post_data, follow_redirects=True)
+    assert output.status_code == 200
+    assert "Disabled by the crawler" not in output.get_data(as_text=True)
+    db.refresh(host)
+    assert host.user_active is True
+    assert host.auto_disabled_at is None
+
+
 def test_host_netblock_new(client):
     """Test the host_netblock_new endpoint."""
     output = client.get("/host/3/netblock/new")
