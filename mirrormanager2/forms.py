@@ -230,7 +230,9 @@ class AddHostCategoryUrlForm(FlaskForm):
         [
             wtforms.validators.InputRequired(),
             # private mirrors might have unusual URLs
-            wtforms.validators.URL(require_tld=False),
+            # WTForms 3.3 accepts only http and https unless the schemes are
+            # listed. MM_PROTOCOL_REGEX is the setting which excludes a scheme.
+            wtforms.validators.URL(require_tld=False, schemes=("http", "https", "rsync", "ftp")),
             wtforms.validators.Regexp(
                 # Will be filled with current_app.config['MM_PROTOCOL_REGEX'] in the view
                 # because we don't have access to current_app here.
