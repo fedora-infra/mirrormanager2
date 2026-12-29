@@ -3858,4 +3858,4 @@ deploy = ["gunicorn", "psycopg", "psycopg-c"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "3e6aab2a609c60cf1cacaa77c2f2c0ad161407b85e9133eaf40699f8a6db8725"
+content-hash = "fbae0f69317c87533e095bf6a426ce0cf44e9c0323a183ed7619d945d8587a43"

@@ -1396,6 +1396,30 @@ def test_host_category_url_new_strips_whitespace(client, user, db):
     assert "https://mirror.example.test/pub/fedora/linux" in urls
 
 
+@pytest.mark.parametrize(
+    "url,message",
+    [
+        ("rsync://mirror.example.test/fedora/linux/", "Host Category URL added"),
+        ("rsync://mirror.example.test/fedora/linux", "Host Category URL added"),
+        ("http://mirror.example.test/pub/fedora/linux/", "Host Category URL added"),
+        # MM_PROTOCOL_REGEX excludes ftp by default
+        ("ftp://mirror.example.test/pub/fedora/linux/", "Unsupported URL"),
+        ("gopher://mirror.example.test/pub/fedora/linux/", "Invalid URL."),
+        ("mirror.example.test::fedora", "Invalid URL."),
+    ],
+)
+def test_host_category_url_new_schemes(client, user, url, message):
+    output = client.get("/host/2/category/3/url/new")
+    data = output.get_data(as_text=True)
+    post_data = {
+        "url": url,
+        "csrf_token": data.split('name="csrf_token" type="hidden" value="')[1].split('">')[0],
+    }
+    output = client.post("/host/2/category/3/url/new", data=post_data, follow_redirects=True)
+    assert output.status_code == 200
+    assert message in output.get_data(as_text=True)
+
+
 def test_host_category_url_delete_dialog_names_the_url(client, user, db):
     """The confirmation names the URL, and a quote in it cannot end the string."""
     db.add(

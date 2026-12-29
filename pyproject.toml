@@ -54,7 +54,7 @@ flask-sqlalchemy = ">=3.1.1,<4.0.0"
 flask-healthz = "^1.0.0"
 flask-oidc = "^2.0.0"
 flask-wtf = "^1.1.1"
-wtforms = {extras = ["email"], version = "^3.0.1"}
+wtforms = {extras = ["email"], version = "^3.3.0"}
 backoff = "^2.2.1"
 fedora-messaging = "^3.3.0"
 # SQLAlchemy 2.0 uses psycopg2 for a postgresql:// database URL, and
