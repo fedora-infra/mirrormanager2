@@ -67,7 +67,7 @@
             <a id="nextFileLink" class="nav" href="z_84da70be752a6fc0_health_checks_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-29 16:08 +0000
+            created at 2026-12-29 16:13 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -314,20 +314,22 @@
     <p class="run run2"><span class="n"><a id="t230" href="#t230">230</a></span><span class="t">        <span class="op">[</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t231" href="#t231">231</a></span><span class="t">            <span class="nam">wtforms</span><span class="op">.</span><span class="nam">validators</span><span class="op">.</span><span class="nam">InputRequired</span><span class="op">(</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t232" href="#t232">232</a></span><span class="t">            <span class="com"># private mirrors might have unusual URLs</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t233" href="#t233">233</a></span><span class="t">            <span class="nam">wtforms</span><span class="op">.</span><span class="nam">validators</span><span class="op">.</span><span class="nam">URL</span><span class="op">(</span><span class="nam">require_tld</span><span class="op">=</span><span class="key">False</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t234" href="#t234">234</a></span><span class="t">            <span class="nam">wtforms</span><span class="op">.</span><span class="nam">validators</span><span class="op">.</span><span class="nam">Regexp</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t235" href="#t235">235</a></span><span class="t">                <span class="com"># Will be filled with current_app.config[&#x27;MM_PROTOCOL_REGEX&#x27;] in the view</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t236" href="#t236">236</a></span><span class="t">                <span class="com"># because we don&#x27;t have access to current_app here.</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t237" href="#t237">237</a></span><span class="t">                <span class="str">&quot;&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t238" href="#t238">238</a></span><span class="t">                <span class="nam">message</span><span class="op">=</span><span class="str">&quot;Unsupported URL&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t239" href="#t239">239</a></span><span class="t">            <span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t240" href="#t240">240</a></span><span class="t">        <span class="op">]</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t241" href="#t241">241</a></span><span class="t">        <span class="nam">filters</span><span class="op">=</span><span class="op">[</span><span class="nam">strip</span><span class="op">]</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t242" href="#t242">242</a></span><span class="t">    <span class="op">)</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t243" href="#t243">243</a></span><span class="t">    <span class="nam">private</span> <span class="op">=</span> <span class="nam">wtforms</span><span class="op">.</span><span class="nam">BooleanField</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t244" href="#t244">244</a></span><span class="t">        <span class="str">&quot;Private&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t245" href="#t245">245</a></span><span class="t">        <span class="nam">default</span><span class="op">=</span><span class="key">False</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t246" href="#t246">246</a></span><span class="t">    <span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t233" href="#t233">233</a></span><span class="t">            <span class="com"># WTForms 3.3 accepts only http and https unless the schemes are</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t234" href="#t234">234</a></span><span class="t">            <span class="com"># listed. MM_PROTOCOL_REGEX is the setting which excludes a scheme.</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t235" href="#t235">235</a></span><span class="t">            <span class="nam">wtforms</span><span class="op">.</span><span class="nam">validators</span><span class="op">.</span><span class="nam">URL</span><span class="op">(</span><span class="nam">require_tld</span><span class="op">=</span><span class="key">False</span><span class="op">,</span> <span class="nam">schemes</span><span class="op">=</span><span class="op">(</span><span class="str">&quot;http&quot;</span><span class="op">,</span> <span class="str">&quot;https&quot;</span><span class="op">,</span> <span class="str">&quot;rsync&quot;</span><span class="op">,</span> <span class="str">&quot;ftp&quot;</span><span class="op">)</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t236" href="#t236">236</a></span><span class="t">            <span class="nam">wtforms</span><span class="op">.</span><span class="nam">validators</span><span class="op">.</span><span class="nam">Regexp</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t237" href="#t237">237</a></span><span class="t">                <span class="com"># Will be filled with current_app.config[&#x27;MM_PROTOCOL_REGEX&#x27;] in the view</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t238" href="#t238">238</a></span><span class="t">                <span class="com"># because we don&#x27;t have access to current_app here.</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t239" href="#t239">239</a></span><span class="t">                <span class="str">&quot;&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t240" href="#t240">240</a></span><span class="t">                <span class="nam">message</span><span class="op">=</span><span class="str">&quot;Unsupported URL&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t241" href="#t241">241</a></span><span class="t">            <span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t242" href="#t242">242</a></span><span class="t">        <span class="op">]</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t243" href="#t243">243</a></span><span class="t">        <span class="nam">filters</span><span class="op">=</span><span class="op">[</span><span class="nam">strip</span><span class="op">]</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t244" href="#t244">244</a></span><span class="t">    <span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t245" href="#t245">245</a></span><span class="t">    <span class="nam">private</span> <span class="op">=</span> <span class="nam">wtforms</span><span class="op">.</span><span class="nam">BooleanField</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t246" href="#t246">246</a></span><span class="t">        <span class="str">&quot;Private&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t247" href="#t247">247</a></span><span class="t">        <span class="nam">default</span><span class="op">=</span><span class="key">False</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t248" href="#t248">248</a></span><span class="t">    <span class="op">)</span>&nbsp;</span><span class="r"></span></p>
 </main>
 <footer>
     <div class="content">
@@ -337,7 +339,7 @@
             <a class="nav" href="z_84da70be752a6fc0_health_checks_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-29 16:08 +0000
+            created at 2026-12-29 16:13 +0000
         </p>
     </div>
 </footer>
