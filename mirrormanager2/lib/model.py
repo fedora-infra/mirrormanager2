@@ -108,6 +108,10 @@ class Host(BASE):
     # This can either be filled by the crawler for auto disable due
     # to crawl failures, or by an admin (e.g., ticket number)
     disable_reason = deferred(sa.Column(sa.Text(), nullable=True))
+    # The time of the crawl after which the crawler disabled the host because
+    # of consecutive crawl failures. It is empty for a host which is enabled
+    # and for a host which an admin disabled.
+    auto_disabled_at = sa.Column(sa.DateTime, nullable=True, default=None)
     # If SSH based push mirroring will ever be implemented
     # this field should contain the private key to connect to the
     # destination host

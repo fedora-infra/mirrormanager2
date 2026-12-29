@@ -87,19 +87,27 @@ class Reporter:
 
         auto_disable = self.config.get("CRAWLER_AUTO_DISABLE", 4)
         if self.host.crawl_failures >= auto_disable:
+            if self.host.auto_disabled_at is None:
+                self.host.auto_disabled_at = self.host.last_crawled
             self.disable_host(
                 f"Host has been disabled (user_active) after {auto_disable}"
                 " consecutive crawl failures"
             )
 
     def disable_host(self, reason):
+        was_active = self.host.user_active
         self.host.disable_reason = reason
         self.host.user_active = False
-        self._notifier.notify_disabled(self.host)
+        # --include-disabled and --retry-auto-disabled crawl hosts which are
+        # already disabled. The notification for such a host was sent when it
+        # was disabled.
+        if was_active:
+            self._notifier.notify_disabled(self.host)
 
     def enable_host(self):
         self.host.user_active = True
         self.host.disable_reason = None
+        self.host.auto_disabled_at = None
         # Resetting as we only count consecutive crawl failures
         self.host.crawl_failures = 0
 

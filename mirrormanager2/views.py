@@ -512,6 +512,12 @@ def host_view(host_id):
         host.bandwidth_int = int(host.bandwidth_int)
         host.asn = None if not host.asn else int(host.asn)
 
+        if host.user_active:
+            # mm2_crawler --retry-auto-disabled enables a disabled host which
+            # has auto_disabled_at. An admin who disables the host later must
+            # not get it enabled by the crawler.
+            host.auto_disabled_at = None
+
         # If the user is *not* an admin, keep the current admin_active flag
         if not is_mirrormanager_admin(flask.g.fas_user):
             host.admin_active = admin_active

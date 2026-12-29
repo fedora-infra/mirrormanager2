@@ -25,6 +25,15 @@ in the database. Crawl failures (timeouts, network problems) usually result
 in a complete 'marked-as-not-up-to-date' of that mirror. Multiple consecutive
 crawl failures (default 4) will disable the host completely (host.user_active).
 
+A disabled host is no longer crawled, so it stays disabled even if it is
+reachable again. When the crawler disables a host after consecutive crawl
+failures it stores the time in ``host.auto_disabled_at``, which the host page
+shows. ``mm2_crawler --retry-auto-disabled crawl`` crawls only the disabled
+hosts which have ``host.auto_disabled_at``. A host which can be crawled again
+is enabled, and a host which still fails stays disabled without another
+notification. Hosts which have been disabled by their admin are not crawled.
+This is meant to be run from time to time, for example once a week.
+
 The crawler requires enormous amounts of memory and for 40 threads crawling
 mirrors in parallel at least 32GB of memory are required. At the end of
 each crawl thread the garbage collector is explicitly called in the hope

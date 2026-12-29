@@ -50,6 +50,13 @@ def validate_continents(ctx, param, value):
     help="Include disabled hosts in the crawl",
 )
 @click.option(
+    "--retry-auto-disabled",
+    is_flag=True,
+    default=False,
+    help="""Crawl only the hosts which the crawler disabled after consecutive
+crawl failures. A host which can be crawled again is enabled.""",
+)
+@click.option(
     "--category",
     "categories",
     multiple=True,
@@ -133,7 +140,22 @@ def validate_continents(ctx, param, value):
     help="Always exit with status code zero",
 )
 @click.pass_context
-def main(ctx, config, debug, include_disabled, categories, startid, stopid, fraction, **kwargs):
+def main(
+    ctx,
+    config,
+    debug,
+    include_disabled,
+    retry_auto_disabled,
+    categories,
+    startid,
+    stopid,
+    fraction,
+    **kwargs,
+):
+    if include_disabled and retry_auto_disabled:
+        raise click.BadOptionUsage(
+            "--retry-auto-disabled", "Cannot use --retry-auto-disabled with --include-disabled"
+        )
     ctx.ensure_object(dict)
     ctx.obj["console"] = Console()
 
@@ -154,18 +176,28 @@ def main(ctx, config, debug, include_disabled, categories, startid, stopid, frac
                     f"Available categories: {available_categories}",
                 )
             category_ids.append(category.id)
+        if retry_auto_disabled:
+            user_active = False
+        elif include_disabled:
+            user_active = None
+        else:
+            user_active = True
         # Get *all* of the mirrors
         hosts = get_mirrors(
             session,
             private=False,
             order_by_crawl_duration=True,
             admin_active=True,
-            user_active=None if include_disabled else True,
+            user_active=user_active,
             site_private=False,
             site_user_active=True,
             site_admin_active=True,
             category_ids=category_ids or None,
         )
+        if retry_auto_disabled:
+            # A host without auto_disabled_at was disabled by its admin in the
+            # web interface. A successful crawl must not enable such a host.
+            hosts = [host for host in hosts if host.auto_disabled_at is not None]
 
         # Limit our host list down to only the ones we really want to crawl
         if fraction and fraction != "1:1":
